@@ -1,0 +1,58 @@
+{
+  "id": "normal-bake",
+  "name": "Normal Bake",
+  "type": "process",
+  "entry": "processor.py",
+  "version": "0.1.0",
+  "author": "rokals",
+  "description": "Bakes the relief of the dense AI mesh into a normal map for the light textured one. Place it after Texture Mesh: it finds the dense mesh in the workspace by itself. Runs on the CPU.",
+  "tags": ["mesh-to-mesh", "normal-map", "bake"],
+  "nodes": [
+    {
+      "id": "bake",
+      "name": "Normal Bake",
+      "input": "mesh",
+      "output": "mesh",
+      "params_schema": [
+        {
+          "id": "size",
+          "label": "Normal Map Size",
+          "type": "select",
+          "default": "2048",
+          "options": [
+            { "value": "1024", "label": "1024" },
+            { "value": "2048", "label": "2048" },
+            { "value": "4096", "label": "4096 (slower)" }
+          ]
+        },
+        {
+          "id": "strength",
+          "label": "Strength",
+          "type": "float",
+          "default": 1.0,
+          "min": 0.1,
+          "max": 3,
+          "tooltip": "1 = the true relief. Higher exaggerates it."
+        },
+        {
+          "id": "smooth",
+          "label": "Smoothing",
+          "type": "int",
+          "default": 2,
+          "min": 0,
+          "max": 10,
+          "tooltip": "Softens the small steps of the AI mesh. Raise it if flat areas look grainy."
+        },
+        {
+          "id": "distance",
+          "label": "Search Distance (%)",
+          "type": "float",
+          "default": 2.0,
+          "min": 0.2,
+          "max": 10,
+          "tooltip": "How far from the light mesh the dense surface is searched, as a share of the model's size."
+        }
+      ]
+    }
+  ]
+}
